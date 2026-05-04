@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Everything ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #8b0021;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; 
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 25px 15px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* --- الأفاتار --- */
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 3px solid #ff4d6d;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            background: #333;
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- تأثير القلم (Typewriter) --- */
+        .typewriter-text {
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 1.6em;
+            margin-bottom: 20px;
+            color: #ffb7c5;
+            display: inline-block;
+        }
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: white;
+            margin-right: 5px;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- شاشة الشات --- */
+        .chat-img {
+            width: 100%;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .media-box { margin-top: 15px; text-align: right; }
+        video { width: 100%; border-radius: 12px; margin-bottom: 15px; background: #000; }
+        
+        /* --- تنسيق الريكورد --- */
+        .audio-player {
+            width: 100%;
+            margin: 10px 0 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 50px;
+        }
+        audio { width: 100%; height: 35px; }
+
+        .card::-webkit-scrollbar { width: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen" class="container">
+        <div class="card">
+            <div class="avatar">
+                <img src="avatar-login.jpg" alt="Avatar">
+            </div>
+            <h2>جاهزة؟ 😉</h2>
+            <p style="margin-bottom: 20px; opacity: 0.8;">باسوورد الدخول</p>
+            <input type="password" id="passInput" placeholder="اكتبي الباسوورد هنا..">
+            <button onclick="unlock()">💕 Unlock 💕</button>
+        </div>
+    </div>
+
+    <div id="main-content" class="container" style="display: none;">
+        <div class="card">
+            <div class="avatar">
+                <img src="avatar-inside.jpg" alt="Avatar">
+            </div>
+
+            <div class="typewriter-text" id="caption"></div><span class="cursor">|</span>
+
+            <img src="chat-screenshot.jpg" class="chat-img" alt="Chat Screenshot">
+
+            <div class="media-box">
+                <p>الفيديو الأول: 🎥</p>
+                <video controls> <source src="video1.mp4" type="video/mp4"> </video>
+
+                <p>الفيديو الثاني: 🎬</p>
+                <video controls> <source src="video2.mp4" type="video/mp4"> </video>
+
+                <p>ريكورد بصوتي: 🎙️</p>
+                <div class="audio-player">
+                    <audio controls>
+                        <source src="record.mp3" type="audio/mpeg">
+                        متصفحك لا يدعم تشغيل الصوت.
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const password = "نيره"; 
+        const text = "انتي مش بس حبيبتي ده انتي كل حاجه في حياتي بجد، انتي هديه وعوض ربنا ليا جتيلي في وقت كنت محتاجلك فيه وفعلا كنتي قدها وكنتي قد حبك لياا شكرا علي كل حاجه يا اعظم شخص في حياتي وكل يوم بشكر ربنا كل يوم انه عوضني بيكي بحبك قد الدنيا كلها ي حبيبت قلبي عايزك تكوني عارفه إني معنديش اغلي منك في حياتي وانتي بنسبالي حبيبتي وبنتي وصحبتي وكل حاجه ليا وانا مليش في الدنيا غيرك وربنا يقدرني وأقدر أسعدك واكون سند ليكي ي بنوتي ❤️❤️❤️❤️❤️❤️❤️❤️❤️"; 
+        
+        function unlock() {
+            const input = document.getElementById('passInput').value;
+            if (input === password) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                startTypewriter(); 
+            } else {
+                alert("الباسوورد غلط! ❌");
+            }
+        }
+
+        let i = 0;
+        function startTypewriter() {
+            if (i < text.length) {
+                document.getElementById("caption").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(startTypewriter, 100); 
+            }
+        }
+    </script>
+</body>
+</html>
+ 
